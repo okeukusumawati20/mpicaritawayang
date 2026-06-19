@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Teks Pedaran Imah Adat Sunda</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for premium Sundanese & modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #1b4332 0%, #081c15 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .sunda-accent {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom scrollbar for content areas */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(234, 179, 8, 0.4);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(234, 179, 8, 0.7);
+        }
+
+        /* Pulsing custom light effect */
+        @keyframes pulse-light {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.05); }
+        }
+        .ambient-glow {
+            animation: pulse-light 8s infinite ease-in-out;
+        }
+
+        /* Active tab style overlay */
+        .tab-active {
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+            color: #064e3b;
+            box-shadow: 0 4px 15px rgba(234, 179, 8, 0.3);
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-2 sm:p-4 text-slate-100 antialiased">
+
+    <!-- Ambient background light glows -->
+    <div class="absolute top-10 left-10 w-96 h-96 bg-emerald-700/20 rounded-full blur-[100px] ambient-glow pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-yellow-600/10 rounded-full blur-[100px] ambient-glow pointer-events-none"></div>
+
+    <!-- Mockup frame mimicking a premium widescreen display (16:9 aspect ratio target) -->
+    <div class="relative w-full max-w-[1280px] bg-emerald-950/80 backdrop-blur-md rounded-2xl border-2 border-emerald-500/30 shadow-2xl overflow-hidden flex flex-col justify-between" style="aspect-ratio: 16/9; min-height: 680px;">
+        
+        <!-- Header: Metadata & Branding -->
+        <header class="bg-gradient-to-r from-emerald-900/90 via-emerald-800/90 to-yellow-900/40 px-6 py-4 border-b border-emerald-500/20 flex flex-wrap justify-between items-center z-10 gap-3">
+            <div class="flex items-center space-x-4">
+                <div class="bg-gradient-to-br from-yellow-400 to-amber-500 p-2.5 rounded-xl text-emerald-950 shadow-md">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold tracking-wider text-yellow-400 uppercase">Media Pembelajaran Interaktif</span>
+                    <h1 class="text-xl md:text-2xl font-black sunda-accent tracking-wide text-white drop-shadow-md">Teks Pedaran Imah Adat Sunda</h1>
+                    <p class="text-[10px] md:text-xs text-emerald-300">Kelas XII SMA Fase E • Kurikulum Merdeka</p>
+                </div>
+            </div>
+            
+            <div class="text-right">
+                <div class="inline-flex items-center space-x-2 bg-emerald-900/50 px-3 py-1.5 rounded-lg border border-emerald-500/10 text-[11px] md:text-xs mb-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-emerald-300 font-medium">SMAN 1 Sukaraja Kab. Sukabumi</span>
+                </div>
+                <p class="text-xs text-amber-300 font-semibold">Penyusun: <span class="text-white">Okeu Kusumawati, S.Pd.</span></p>
+            </div>
+        </header>
+
+        <!-- Main content: Split Viewport (50% Left Interactive Panel, 50% Right 3D Embed Window) -->
+        <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden relative">
+            
+            <!-- LEFT HALF: Tabs and Dynamic Educational Content (6 Cols) -->
+            <section class="lg:col-span-6 flex flex-col border-r border-emerald-500/10 bg-emerald-950/40 relative z-10 h-full overflow-hidden">
+                
+                <!-- Left Inner Navigation (Tabs) -->
+                <div class="grid grid-cols-4 gap-1 p-3 bg-emerald-950/60 border-b border-emerald-500/10">
+                    <button onclick="switchTab('pengenalan')" id="btn-pengenalan" class="tab-active py-2 px-1 text-center rounded-lg text-xs font-bold transition-all duration-300 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-home text-sm"></i>
+                        <span>Bubuka</span>
+                    </button>
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="py-2 px-1 text-center rounded-lg text-xs font-bold text-emerald-300 hover:bg-emerald-800/40 transition-all duration-300 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-bullseye text-sm"></i>
+                        <span>Tujuan</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="py-2 px-1 text-center rounded-lg text-xs font-bold text-emerald-300 hover:bg-emerald-800/40 transition-all duration-300 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-book-open text-sm"></i>
+                        <span>Materi</span>
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="py-2 px-1 text-center rounded-lg text-xs font-bold text-emerald-300 hover:bg-emerald-800/40 transition-all duration-300 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-square-poll-vertical text-sm"></i>
+                        <span>Evaluasi</span>
+                    </button>
+                </div>
+
+                <!-- LEFT PANELS WRAPPER (Dynamic Content Area) -->
+                <div class="flex-1 p-5 overflow-y-auto custom-scroll flex flex-col relative justify-between">
+                    
+                    <!-- TAB 1: PENGENALAN (WELCOME SCREEN) -->
+                    <div id="pane-pengenalan" class="tab-pane space-y-4">
+                        <div class="bg-gradient-to-br from-yellow-500/10 to-emerald-800/20 p-5 rounded-xl border border-yellow-500/20">
+                            <span class="px-2 py-0.5 text-[10px] bg-yellow-500 text-emerald-950 font-bold rounded-full uppercase">Materi Pokok</span>
+                            <h2 class="text-2xl font-bold text-yellow-400 mt-2 sunda-accent">Wilujeng Sumping!</h2>
+                            <p class="text-sm text-emerald-100 leading-relaxed mt-2">
+                                Dina ieu media pangajaran interaktif, urang bakal neuleuman perkawis **Teks Pedaran Imah Adat Sunda**. Arsitektur imah adat Sunda ngandung rupa-rupa ajén-inajén filosofis, kearifan lokal, jeung kahirupan anu harmonis jeung alam sabudeureunana.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-4 bg-emerald-900/30 rounded-xl border border-emerald-500/10 flex items-start space-x-3">
+                                <div class="text-yellow-400 text-lg mt-0.5"><i class="fa-solid fa-vr-cardboard"></i></div>
+                                <div>
+                                    <h3 class="text-xs font-bold text-yellow-300 uppercase">Eksplorasi 3D AR</h3>
+                                    <p class="text-[11px] text-slate-300 mt-1">Gilirkeun imah adat Sunda disabeulah katuhu salaku wangun simulasi visual virtual.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-emerald-900/30 rounded-xl border border-emerald-500/10 flex items-start space-x-3">
+                                <div class="text-yellow-400 text-lg mt-0.5"><i class="fa-solid fa-circle-question"></i></div>
+                                <div>
+                                    <h3 class="text-xs font-bold text-yellow-300 uppercase">Uji Pangaweruh</h3>
+                                    <p class="text-[11px] text-slate-300 mt-1">Rengsekeun 10 soal evaluasi pilihan ganda di ahir pangajaran pikeun nguji pamahaman.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-900/20 p-3 rounded-lg border border-emerald-500/10 text-xs text-emerald-200">
+                            <span class="font-bold text-amber-300"><i class="fa-solid fa-circle-info mr-1"></i> Pituduh Panganggo:</span> Pencét menu di luhur pikeun mimiti diajar. Anjeun ogé tiasa langsung muterkeun sarta ngaraba imah adat Sunda sacara real-time dina simulator sebelah katuhu!
+                        </div>
+
+                        <div class="pt-2">
+                            <button onclick="switchTab('tujuan')" class="w-full bg-yellow-500 hover:bg-yellow-400 text-emerald-950 font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-yellow-500/20 transform hover:-translate-y-0.5 transition-all duration-200 text-center flex items-center justify-center gap-2">
+                                <span>Mulai Diajar Ayeuna</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: TUJUAN PEMBELAJARAN -->
+                    <div id="pane-tujuan" class="tab-pane hidden space-y-4">
+                        <h2 class="text-xl font-bold text-yellow-400 sunda-accent border-b border-emerald-500/20 pb-2"><i class="fa-solid fa-compass mr-2"></i> Tujuan Pangajaran (CP/TP)</h2>
+                        
+                        <div class="space-y-3">
+                            <div class="p-4 bg-emerald-900/40 rounded-xl border border-emerald-500/10 flex items-start space-x-3">
+                                <span class="bg-yellow-500 text-emerald-950 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs flex-shrink-0">1</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">
+                                    Peserta didik mampu **mengidentifikasi, menganalisis, dan membedakan** jenis-jenis wangun hateup (atap) imah adat Sunda berdasarkan teks pedaran secara kritis.
+                                </p>
+                            </div>
+                            
+                            <div class="p-4 bg-emerald-900/40 rounded-xl border border-emerald-500/10 flex items-start space-x-3">
+                                <span class="bg-yellow-500 text-emerald-950 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs flex-shrink-0">2</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">
+                                    Peserta didik mampu **menemukan gagasan utama, struktur teks, dan makna filosofis** (kearifan lokal) yang terkandung dalam arsitektur tradisional masyarakat Sunda.
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-emerald-900/40 rounded-xl border border-emerald-500/10 flex items-start space-x-3">
+                                <span class="bg-yellow-500 text-emerald-950 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs flex-shrink-0">3</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">
+                                    Peserta didik secara aktif dapat **mengaitkan konsep arsitektur Imah Adat Sunda** dengan keberlanjutan lingkungan hidup masa kini melalui pengamatan model visual 3D/AR.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Mini Fun Fact -->
+                        <div class="p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-xl text-xs text-yellow-200">
+                            <strong class="text-yellow-400"><i class="fa-solid fa-lightbulb mr-1"></i> Naha Anjeun Terang?</strong><br>
+                            Imah adat Sunda aslina ngagunakeun struktur tiang panggung pikeun ngahindarkeun gangguan sato galak jeung ngaminimalisir dampak lini (gempa bumi).
+                        </div>
+
+                        <div class="pt-4 flex justify-between gap-3">
+                            <button onclick="switchTab('pengenalan')" class="flex-1 bg-emerald-900 hover:bg-emerald-800 text-emerald-200 font-bold py-2.5 px-4 rounded-xl text-xs text-center border border-emerald-500/20">
+                                <i class="fa-solid fa-chevron-left mr-2"></i> Bubuka
+                            </button>
+                            <button onclick="switchTab('materi')" class="flex-1 bg-yellow-500 hover:bg-yellow-400 text-emerald-950 font-bold py-2.5 px-4 rounded-xl text-xs text-center flex justify-center items-center gap-2">
+                                Materi Teks <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: URAIAN MATERI -->
+                    <div id="pane-materi" class="tab-pane hidden space-y-4">
+                        <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2">
+                            <h2 class="text-xl font-bold text-yellow-400 sunda-accent"><i class="fa-solid fa-book-open-reader mr-2"></i> Pedaran Materi</h2>
+                            <!-- Internal sub-material selector tabs -->
+                            <div class="flex space-x-1 text-[10px]">
+                                <button onclick="selectSubMateri('definisi')" id="sub-tab-definisi" class="px-2 py-1 bg-yellow-500 text-emerald-950 font-bold rounded">Pedaran</button>
+                                <button onclick="selectSubMateri('wangun')" id="sub-tab-wangun" class="px-2 py-1 bg-emerald-900 text-emerald-200 rounded">Hateup</button>
+                                <button onclick="selectSubMateri('bagian')" id="sub-tab-bagian" class="px-2 py-1 bg-emerald-900 text-emerald-200 rounded">Bagian</button>
+                            </div>
+                        </div>
+
+                        <!-- Sub-materi 1: Definisi -->
+                        <div id="sub-materi-definisi" class="space-y-3">
+                            <p class="text-xs text-slate-100 leading-relaxed">
+                                <strong>Teks Pedaran</strong> nyaéta karangan anu eusina ngajentrekeun atawa medar hiji hal, dumasar kana fakta anu saleresna. Tujuanana pikeun jembar pangaweruh anu maca.
+                            </p>
+                            <p class="text-xs text-slate-100 leading-relaxed">
+                                <strong>Imah Adat Sunda</strong> mangrupa imah panggung anu dijieun tina bahan alam kayaning kai, awi, ijuk, jeung rumbia. Karakteristik utama imah adat Sunda nyaéta fungsional, basajan, jeung luyu jeung alam (ekologis).
+                            </p>
+                            <div class="p-3 bg-emerald-900/30 border border-emerald-500/20 rounded-xl">
+                                <h4 class="text-xs font-bold text-yellow-300 mb-1"><i class="fa-solid fa-leaf mr-1"></i> Ajén Filosofis:</h4>
+                                <p class="text-[11px] text-emerald-200">
+                                    Sikep hirup urang Sunda anu harmonis jeung alam dituduhkeun dina ngaran-ngaran wangun hateup imah anu lolobana dicokot tina ngaran sasatoan jeung barang sabudeureunana.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Sub-materi 2: Wangun Hateup (Atap) -->
+                        <div id="sub-materi-wangun" class="hidden space-y-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-yellow-400">Rupa-Rupa Wangun Hateup (Suhunan):</h3>
+                            
+                            <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                <div class="bg-emerald-900/30 p-2 rounded border border-emerald-500/10">
+                                    <strong class="text-amber-300">1. Julang Ngapak</strong>
+                                    <p class="text-slate-300 mt-0.5">Siga manuk julang keur ngapakkeun jangjangna. Sisi kénca jeung katuhu lébér.</p>
+                                </div>
+                                <div class="bg-emerald-900/30 p-2 rounded border border-emerald-500/10">
+                                    <strong class="text-amber-300">2. Suhunan Jolopong</strong>
+                                    <p class="text-slate-300 mt-0.5">Suhunan lempeng basajan, siga saung biasa, bentukna tibalik jiga pelana.</p>
+                                </div>
+                                <div class="bg-emerald-900/30 p-2 rounded border border-emerald-500/10">
+                                    <strong class="text-amber-300">3. Parahu Kumureb</strong>
+                                    <p class="text-slate-300 mt-0.5">Bentuk suhunan anu mirip parahu tibalik (telungkup) dina bagian tengahna.</p>
+                                </div>
+                                <div class="bg-emerald-900/30 p-2 rounded border border-emerald-500/10">
+                                    <strong class="text-amber-300">4. Badak Heuay</strong>
+                                    <p class="text-slate-300 mt-0.5">Siga badak anu keur heuay (menguap) sabab aya bagian hateup anu tumpang tindih.</p>
+                                </div>
+                                <div class="bg-emerald-900/30 p-2 rounded border border-emerald-500/10">
+                                    <strong class="text-amber-300">5. Tagog Anjing</strong>
+                                    <p class="text-slate-300 mt-0.5">Mirip anjing keur nagog atawa diuk, hateup hareup nyorondoy ka handap pikeun pangiuhan.</p>
+                                </div>
+                                <div class="bg-emerald-900/30 p-2 rounded border border-emerald-500/10">
+                                    <strong class="text-amber-300">6. Capit Gunting</strong>
+                                    <p class="text-slate-300 mt-0.5">Ujung suhunan make awi/kai silang saperti gunting anu keur meulah.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-materi 3: Bagian-Bagian Imah -->
+                        <div id="sub-materi-bagian" class="hidden space-y-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-yellow-400">Bagian jeung Tata Ruang Imah Adat Sunda:</h3>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-yellow-400"><i class="fa-solid fa-circle-dot mt-0.5"></i></span>
+                                    <p><strong class="text-emerald-300">Golodog:</strong> Tangga paranti asup ka imah panggung, sakaligus pikeun meresihan suku saméméh asup ka jero imah.</p>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-yellow-400"><i class="fa-solid fa-circle-dot mt-0.5"></i></span>
+                                    <p><strong class="text-emerald-300">Tepas (Ampar/Tepas):</strong> Tempat narima semah sarta ngawangkong jeung tatangga, sifatna terbuka jeung kekerabatan.</p>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-yellow-400"><i class="fa-solid fa-circle-dot mt-0.5"></i></span>
+                                    <p><strong class="text-emerald-300">Tatapakan:</strong> Pondasi batu tempat nangtungna tihang-tihang sangkan kai teu langsung keuna taneuh sarta tahan lini.</p>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-yellow-400"><i class="fa-solid fa-circle-dot mt-0.5"></i></span>
+                                    <p><strong class="text-emerald-300">Goah:</strong> Tempat nyimpen beas sarta rupa-rupa bahan kadaharan. Ieu rohangan sakral anu dijaga karahasianana.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex justify-between gap-3 border-t border-emerald-500/10">
+                            <button onclick="switchTab('tujuan')" class="flex-1 bg-emerald-900 hover:bg-emerald-800 text-emerald-200 font-bold py-2 px-4 rounded-xl text-xs text-center border border-emerald-500/20">
+                                <i class="fa-solid fa-chevron-left mr-2"></i> Tujuan
+                            </button>
+                            <button onclick="switchTab('evaluasi')" class="flex-1 bg-yellow-500 hover:bg-yellow-400 text-emerald-950 font-bold py-2 px-4 rounded-xl text-xs text-center flex justify-center items-center gap-2">
+                                Uji Evaluasi <i class="fa-solid fa-circle-play"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: EVALUASI (10 MULTIPLE CHOICE QUESTIONS) -->
+                    <div id="pane-evaluasi" class="tab-pane hidden space-y-4">
+                        
+                        <!-- Quiz Header / Progress -->
+                        <div id="quiz-header" class="flex justify-between items-center bg-emerald-900/30 p-3 rounded-xl border border-emerald-500/10">
+                            <div>
+                                <h3 class="text-xs font-bold text-yellow-400 uppercase tracking-wider">Uji Evaluasi Pangajaran</h3>
+                                <p id="quiz-progress" class="text-[11px] text-slate-300">Soal ka-1 tina 10</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-300">Skor:</span>
+                                <span id="quiz-score-display" class="text-sm font-black text-yellow-400">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Body Area -->
+                        <div id="quiz-container" class="space-y-3">
+                            <!-- Question Text -->
+                            <div class="bg-emerald-900/10 p-4 rounded-xl border border-emerald-500/10">
+                                <p id="question-text" class="text-xs md:text-sm font-semibold leading-relaxed text-emerald-100">
+                                    Loading Question...
+                                </p>
+                            </div>
+
+                            <!-- Options A, B, C, D, E -->
+                            <div class="space-y-2" id="options-container">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Quiz Actions / Next & Back -->
+                        <div id="quiz-actions" class="flex justify-between gap-3 pt-2">
+                            <button onclick="resetQuiz()" class="bg-emerald-900/40 hover:bg-emerald-800 text-red-400 font-bold py-2 px-4 rounded-xl text-xs border border-red-500/20">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Balikan
+                            </button>
+                            <button id="btn-next-question" onclick="nextQuestion()" disabled class="bg-emerald-800 text-emerald-300 font-bold py-2 px-4 rounded-xl text-xs opacity-50 cursor-not-allowed transition-all flex items-center gap-2">
+                                <span>Lajengkeun</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Quiz Finished Area (Hidden Initially) -->
+                        <div id="quiz-result-screen" class="hidden text-center py-6 space-y-4">
+                            <div class="inline-block bg-yellow-400 text-emerald-950 p-4 rounded-full text-3xl shadow-lg shadow-yellow-500/20">
+                                <i class="fa-solid fa-trophy animate-bounce"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-black sunda-accent text-yellow-400">Rengsé Evaluasi!</h3>
+                                <p class="text-xs text-emerald-200">Wilujeng, anjeun parantos ngabéréskeun sadaya evaluasi.</p>
+                            </div>
+
+                            <div class="bg-emerald-900/40 border border-emerald-500/20 max-w-sm mx-auto p-4 rounded-2xl space-y-2">
+                                <p class="text-xs text-slate-300">Hasil Pamahaman Anjeun:</p>
+                                <div class="text-4xl font-black text-white" id="final-score">0 / 100</div>
+                                <p class="text-[11px] text-yellow-300" id="final-message">Sakeudeung deui, anjeun pinter pisan!</p>
+                            </div>
+
+                            <!-- Mini Certificate Preview -->
+                            <div class="border border-yellow-500/20 bg-emerald-950/90 rounded-xl p-4 max-w-sm mx-auto text-left relative overflow-hidden shadow-inner">
+                                <div class="absolute -top-10 -right-10 w-24 h-24 bg-yellow-400/10 rounded-full blur-xl pointer-events-none"></div>
+                                <div class="text-center border-b border-yellow-500/20 pb-2 mb-2">
+                                    <h4 class="text-[10px] font-bold text-yellow-400 uppercase tracking-widest">Sertifikat Pangajén</h4>
+                                    <p class="text-[8px] text-slate-300">Pikeun pamilon anu parantos lulus evaluasi</p>
+                                </div>
+                                <div class="space-y-1 text-center">
+                                    <p class="text-[9px] text-slate-400">Dipasrahkeun ka:</p>
+                                    <p class="text-xs font-bold text-white uppercase tracking-wide border-b border-dashed border-emerald-500/30 pb-1 max-w-[200px] mx-auto">Diajar Mandiri</p>
+                                    <p class="text-[9px] text-emerald-200">Parantos ngabéréskeun materi **Pedaran Imah Adat Sunda** kalawan hasil anu nyukupan.</p>
+                                </div>
+                                <div class="mt-3 flex justify-between items-center text-[8px] text-slate-400">
+                                    <span>Penyusun: Okeu Kusumawati, S.Pd.</span>
+                                    <span>SMAN 1 Sukaraja Kab. Sukabumi</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-center gap-3 max-w-sm mx-auto pt-2">
+                                <button onclick="resetQuiz()" class="flex-1 bg-yellow-500 hover:bg-yellow-400 text-emerald-950 font-bold py-2.5 px-4 rounded-xl text-xs flex justify-center items-center gap-2">
+                                    <i class="fa-solid fa-rotate-left"></i> Balikan Evaluasi
+                                </button>
+                                <button onclick="switchTab('materi')" class="flex-1 bg-emerald-900 hover:bg-emerald-800 text-emerald-200 font-bold py-2.5 px-4 rounded-xl text-xs border border-emerald-500/20">
+                                    Baca Materi deui
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer Penyusun Tag inside the left panel -->
+                <div class="p-3 bg-emerald-950/80 border-t border-emerald-500/10 text-center flex justify-between items-center px-5">
+                    <span class="text-[9px] text-emerald-300/80">SMAN 1 Sukaraja © 2026</span>
+                    <span class="text-[9px] text-amber-300 font-medium">Fase E / Kelas XII SMA</span>
+                    <!-- Interactive Sound Synthesizer toggle -->
+                    <button onclick="toggleSound()" id="sound-toggle" class="text-[10px] bg-emerald-900 hover:bg-emerald-800 px-2 py-1 rounded text-emerald-300 transition-colors flex items-center gap-1">
+                        <i class="fa-solid fa-volume-high"></i> <span id="sound-label">Sora On</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- RIGHT HALF: Live Imah Adat Sunda 3D/AR Simulation Viewport (6 Cols) -->
+            <section class="lg:col-span-6 flex flex-col bg-emerald-900/10 relative h-full overflow-hidden p-4">
+                
+                <!-- Viewport Panel Container -->
+                <div class="flex-1 bg-emerald-950/60 rounded-xl border border-emerald-500/20 shadow-inner flex flex-col overflow-hidden relative group">
+                    
+                    <!-- Viewport Floating HUD / Info Bar -->
+                    <div class="absolute top-0 inset-x-0 bg-gradient-to-b from-emerald-950/90 to-transparent p-3 flex justify-between items-center z-10 pointer-events-none">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-yellow-500 text-emerald-950 font-black text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider shadow">SIMULATOR 3D AR</span>
+                            <span class="text-[10px] text-emerald-200 drop-shadow">Imah Adat Sunda</span>
+                        </div>
+                        <div class="flex space-x-1.5 pointer-events-auto">
+                            <button onclick="reloadIframe()" title="Muat Ulang Modél" class="w-7 h-7 bg-emerald-900/80 hover:bg-yellow-500 hover:text-emerald-950 text-emerald-300 rounded-lg flex items-center justify-center transition-all duration-200 shadow border border-emerald-500/20">
+                                <i class="fa-solid fa-arrow-rotate-right text-xs"></i>
+                            </button>
+                            <button onclick="toggleOverlay()" title="Petunjuk Navigasi" class="w-7 h-7 bg-emerald-900/80 hover:bg-yellow-500 hover:text-emerald-950 text-emerald-300 rounded-lg flex items-center justify-center transition-all duration-200 shadow border border-emerald-500/20">
+                                <i class="fa-solid fa-info text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Embed Iframe Area (Assemblr Edu 3D Imah Adat Sunda viewer) -->
+                    <div class="flex-1 w-full h-full relative" id="iframe-wrapper">
+                        <iframe 
+                            id="assemblr-iframe"
+                            src="https://viewer.assemblrworld.com/Embed/-38ahkFASJs6QnRmQnai" 
+                            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                            allowFullScreen
+                            class="w-full h-full border-0 rounded-xl bg-emerald-950/50">
+                        </iframe>
+                    </div>
+
+                    <!-- Overlay Guide HUD (Instructs how to control model) -->
+                    <div id="navigation-overlay" class="absolute inset-0 bg-emerald-950/90 flex flex-col justify-center items-center p-6 text-center z-20 transition-all duration-300 opacity-0 pointer-events-none">
+                        <div class="max-w-xs space-y-4">
+                            <div class="text-yellow-400 text-3xl">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+                            <h4 class="text-sm font-bold text-white">Panduan Simulasi 3D & AR</h4>
+                            <div class="space-y-2 text-left text-xs text-slate-300">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-mouse text-yellow-500 w-4"></i>
+                                    <span>**Klik & Geser** pikeun muterkeun modél imah adat.</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-arrows-to-eye text-yellow-500 w-4"></i>
+                                    <span>**Zoom / Ciwit** pikeun ngadeukeutan detil suhunan.</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-qrcode text-yellow-500 w-4"></i>
+                                    <span>**Scan QR AR** dina tombol kénca pikeun muka mode realitas tambahan.</span>
+                                </div>
+                            </div>
+                            <button onclick="toggleOverlay()" class="bg-yellow-500 hover:bg-yellow-400 text-emerald-950 font-bold py-1.5 px-4 rounded-lg text-xs mt-2 transition-all">
+                                Ngartos, Tutup
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic helper footer for 3D navigation checklist -->
+                    <div class="bg-emerald-900/80 p-3 border-t border-emerald-500/20 flex items-center justify-between text-xs px-4">
+                        <span class="text-slate-300"><i class="fa-solid fa-list-check text-yellow-400 mr-1"></i> Pancén Pangamatan:</span>
+                        <div class="flex space-x-3 text-[10px] text-emerald-200">
+                            <label class="flex items-center gap-1 cursor-pointer">
+                                <input type="checkbox" class="accent-yellow-400 rounded">
+                                <span>Panggihan Suhunan</span>
+                            </label>
+                            <label class="flex items-center gap-1 cursor-pointer">
+                                <input type="checkbox" class="accent-yellow-400 rounded">
+                                <span>Tingali Golodog</span>
+                            </label>
+                            <label class="flex items-center gap-1 cursor-pointer">
+                                <input type="checkbox" class="accent-yellow-400 rounded">
+                                <span>Tatapakan Batu</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Extra AR Helper Box below the 3D window -->
+                <div class="mt-3 bg-gradient-to-r from-emerald-900/40 to-yellow-950/20 p-3 rounded-xl border border-emerald-500/10 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xl text-yellow-400"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                        <div>
+                            <h4 class="text-xs font-bold text-yellow-300">Diajar Ngagunakeun HP / Tablet</h4>
+                            <p class="text-[10px] text-slate-300">Pencét ikon AR di pojok katuhu handap simulator pikeun ningali sacara nyata.</p>
+                        </div>
+                    </div>
+                    <button onclick="window.open('https://viewer.assemblrworld.com/Embed/-38ahkFASJs6QnRmQnai', '_blank')" class="bg-emerald-800 hover:bg-yellow-500 hover:text-emerald-950 text-emerald-200 text-[10px] font-bold py-1 px-3 rounded-lg border border-emerald-500/20 transition-all">
+                        <i class="fa-solid fa-expand mr-1"></i> Layar Pinuh
+                    </button>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Dynamic Live Toast Notification System -->
+        <div id="toast" class="absolute bottom-5 left-5 bg-emerald-900 border border-yellow-500/40 text-yellow-300 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 shadow-xl z-50">
+            <span id="toast-icon"><i class="fa-solid fa-bell"></i></span>
+            <span id="toast-msg">Wilujeng diajar!</span>
+        </div>
+
+    </div>
+
+    <script>
+        // Web Audio API Sound Chime synthesizer for cultural native feeling (bamboo chime sounds on interact)
+        let isSoundEnabled = true;
+        let audioCtx = null;
+
+        function playChime(freq = 587.33, type = "sine", duration = 0.4) {
+            if (!isSoundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                let osc = audioCtx.createOscillator();
+                let gainNode = audioCtx.createGain();
+                
+                osc.type = type; // sine or triangle gives nice wooden/chime aesthetic
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                // exponentially decay the sound for natural vibe
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio contexts pending user action: ", e);
+            }
+        }
+
+        function toggleSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const btn = document.getElementById('sound-toggle');
+            const label = document.getElementById('sound-label');
+            if (isSoundEnabled) {
+                btn.className = "text-[10px] bg-emerald-900 hover:bg-emerald-800 px-2 py-1 rounded text-emerald-300 transition-colors flex items-center gap-1";
+                btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span id="sound-label">Sora On</span>`;
+                playChime(659.25, "sine", 0.3); // MI chime
+                showToast("Sora diaktipkeun", "fa-volume-high");
+            } else {
+                btn.className = "text-[10px] bg-emerald-900 hover:bg-emerald-800 px-2 py-1 rounded text-red-400 transition-colors flex items-center gap-1";
+                btn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i> <span id="sound-label">Sora Off</span>`;
+                showToast("Sora dinonaktipkeun", "fa-volume-xmark");
+            }
+        }
+
+        // Navigation Tabs Handler
+        function switchTab(tabName) {
+            // Play native Sound on switch (different scale tones)
+            const tones = { 'pengenalan': 523.25, 'tujuan': 587.33, 'materi': 659.25, 'evaluasi': 783.99 };
+            playChime(tones[tabName] || 523.25, "triangle", 0.25);
+
+            // Hide all tab panes
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.add('hidden');
+            });
+
+            // Remove active style from all navigation buttons
+            document.querySelectorAll('button[onclick^="switchTab"]').forEach(btn => {
+                btn.className = "py-2 px-1 text-center rounded-lg text-xs font-bold text-emerald-300 hover:bg-emerald-800/40 transition-all duration-300 flex flex-col items-center justify-center gap-1";
+            });
+
+            // Show target pane
+            const targetPane = document.getElementById(`pane-${tabName}`);
+            if (targetPane) targetPane.classList.remove('hidden');
+
+            // Apply active class style to corresponding button
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-active py-2 px-1 text-center rounded-lg text-xs font-bold transition-all duration-300 flex flex-col items-center justify-center gap-1";
+            }
+
+            // Custom specific updates
+            if (tabName === 'evaluasi') {
+                if (currentQuestionIndex === 0 && selectedAnswers.length === 0) {
+                    loadQuestion();
+                }
+            }
+        }
+
+        // Sub-materi tab switcher inside Materi Panel
+        function selectSubMateri(subName) {
+            playChime(659.25, "triangle", 0.15);
+            // Hide all sub-contents
+            document.getElementById('sub-materi-definisi').classList.add('hidden');
+            document.getElementById('sub-materi-wangun').classList.add('hidden');
+            document.getElementById('sub-materi-bagian').classList.add('hidden');
+
+            // Reset sub tab buttons class
+            document.getElementById('sub-tab-definisi').className = "px-2 py-1 bg-emerald-900 text-emerald-200 rounded";
+            document.getElementById('sub-tab-wangun').className = "px-2 py-1 bg-emerald-900 text-emerald-200 rounded";
+            document.getElementById('sub-tab-bagian').className = "px-2 py-1 bg-emerald-900 text-emerald-200 rounded";
+
+            // Show active sub-content & set button state
+            document.getElementById(`sub-materi-${subName}`).classList.remove('hidden');
+            document.getElementById(`sub-tab-${subName}`).className = "px-2 py-1 bg-yellow-500 text-emerald-950 font-bold rounded shadow";
+        }
+
+        // Question Array
+        const questions = [
+            {
+                q: "Imah adat Sunda anu bentuk hateupna siga manuk keur ngapakkeun jangjangna disebut suhunan...",
+                options: [
+                    { key: "A", text: "Julang Ngapak" },
+                    { key: "B", text: "Badak Heuay" },
+                    { key: "C", text: "Parahu Kumureb" },
+                    { key: "D", text: "Suhunan Jolopong" },
+                    { key: "E", text: "Capit Gunting" }
+                ],
+                correct: "A"
+            },
+            {
+                q: "Suhunan jolopong nyaéta wangun hateup anu...",
+                options: [
+                    { key: "A", text: "Mirip kapal anu tibalik" },
+                    { key: "B", text: "Siga badak anu keur mangap" },
+                    { key: "C", text: "Lempeng jeung basajan siga pelana" },
+                    { key: "D", text: "Siga anjing keur nagog/diuk" },
+                    { key: "E", text: "Capit menyilang di ujungna" }
+                ],
+                correct: "C"
+            },
+            {
+                q: "Bagian handap imah panggung Sunda anu biasa dipake pikeun nyimpen suluh atawa kandang sato disebut...",
+                options: [
+                    { key: "A", text: "Golodog" },
+                    { key: "B", text: "Kolong" },
+                    { key: "C", text: "Tatapakan" },
+                    { key: "D", text: "Palupuh" },
+                    { key: "E", text: "Panghereng" }
+                ],
+                correct: "B"
+            },
+            {
+                q: "Pondasi tihang imah tina batu supados tihang henteu langsung keuna kana taneuh jeung nahan lini disebut...",
+                options: [
+                    { key: "A", text: "Golodog" },
+                    { key: "B", text: "Kolong" },
+                    { key: "C", text: "Tatapakan" },
+                    { key: "D", text: "Hateup" },
+                    { key: "E", text: "Lambit" }
+                ],
+                correct: "C"
+            },
+            {
+                q: "Suhunan 'Badak Heuay' miboga bentuk hateup anu mirip...",
+                options: [
+                    { key: "A", text: "Anjing nuju nagog" },
+                    { key: "B", text: "Manuk julang keur ngalayang" },
+                    { key: "C", text: "Badak keur mangap (heuay)" },
+                    { key: "D", text: "Parahu nangkub" },
+                    { key: "E", text: "Gunting panyilang" }
+                ],
+                correct: "C"
+            },
+            {
+                q: "Bagian hareup imah Sunda anu fungsina minangka tempat narima semah sarta sifatna kekerabatan nyaéta...",
+                options: [
+                    { key: "A", text: "Tepas / Ampar" },
+                    { key: "B", text: "Pawon" },
+                    { key: "C", text: "Goah" },
+                    { key: "D", text: "Kamar" },
+                    { key: "E", text: "Kolong" }
+                ],
+                correct: "A"
+            },
+            {
+                q: "Dina struktur imah Sunda, 'goah' nyaéta tempat anu fungsina khusus pikeun...",
+                options: [
+                    { key: "A", text: "Mandi jeung beberesih" },
+                    { key: "B", text: "Nyimpen beas jeung kadaharan sacara sakral" },
+                    { key: "C", text: "Saré kulawarga utama" },
+                    { key: "D", text: "Narima semah ti luar" },
+                    { key: "E", text: "Mulasara sato ingon-ingon" }
+                ],
+                correct: "B"
+            },
+            {
+                q: "Imah adat Sunda anu hateupna mirip parahu anu tibalik (telungkup) nyaéta...",
+                options: [
+                    { key: "A", text: "Parahu Kumureb" },
+                    { key: "B", text: "Julang Ngapak" },
+                    { key: "C", text: "Capit Gunting" },
+                    { key: "D", text: "Tagog Anjing" },
+                    { key: "E", text: "Suhunan Jolopong" }
+                ],
+                correct: "A"
+            },
+            {
+                q: "Golodog nyaéta bagian imah Sunda anu gunana pikeun...",
+                options: [
+                    { key: "A", text: "Pondasi kayu utama" },
+                    { key: "B", text: "Tepas handap imah" },
+                    { key: "C", text: "Tangga paranti asup ka imah jeung meresihan suku" },
+                    { key: "D", text: "Tempat nyimpen pare/gabah" },
+                    { key: "E", text: "Suhunan hateup" }
+                ],
+                correct: "C"
+            },
+            {
+                q: "Naon nilai kearifan lokal anu paling utama tina wangun imah panggung Sunda?",
+                options: [
+                    { key: "A", text: "Supados katingal méwah" },
+                    { key: "B", text: "Akrab jeung alam sarta tahan tina guncangan gempa (lini)" },
+                    { key: "C", text: "Gampil kabawa palid lamun aya caah" },
+                    { key: "D", text: "Sangkan teu gampang dipaling sato" },
+                    { key: "E", text: "Bahan modern anu gampang dicor" }
+                ],
+                correct: "B"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedAnswers = []; // records answer correctness
+        let selectedOptionForCurrent = null;
+
+        function loadQuestion() {
+            selectedOptionForCurrent = null;
+            document.getElementById('btn-next-question').disabled = true;
+            document.getElementById('btn-next-question').classList.add('opacity-50', 'cursor-not-allowed');
+
+            const current = questions[currentQuestionIndex];
+            
+            // Render text
+            document.getElementById('quiz-progress').innerText = `Soal ka-${currentQuestionIndex + 1} tina ${questions.length}`;
+            document.getElementById('question-text').innerHTML = `
+                <span class="inline-block bg-yellow-500 text-emerald-950 font-bold px-2 py-0.5 rounded text-[10px] mr-1">No. ${currentQuestionIndex + 1}</span> 
+                ${current.q}
+            `;
+
+            // Render option list
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            current.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "w-full text-left p-3 rounded-xl border border-emerald-500/10 hover:border-yellow-500/30 bg-emerald-950/40 hover:bg-emerald-900/60 transition-all text-xs flex items-center justify-between group";
+                btn.onclick = () => selectOption(opt.key, btn);
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-6 h-6 flex items-center justify-center rounded-lg bg-emerald-900 group-hover:bg-yellow-500 group-hover:text-emerald-950 font-bold transition-colors text-yellow-400">${opt.key}</span>
+                        <span class="text-emerald-100 group-hover:text-white transition-colors">${opt.text}</span>
+                    </div>
+                    <span class="indicator text-emerald-500 hidden"><i class="fa-solid fa-circle-check"></i></span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(key, element) {
+            // Prevent multiple click answers if already answered
+            if (selectedOptionForCurrent !== null) return;
+            
+            selectedOptionForCurrent = key;
+            const current = questions[currentQuestionIndex];
+            const isCorrect = key === current.correct;
+
+            // Highlight chosen item and provide instant validation
+            const btns = document.getElementById('options-container').querySelectorAll('button');
+            btns.forEach(btn => {
+                // Find matching button text
+                const currentButtonKey = btn.querySelector('span').innerText.trim();
+                
+                if (currentButtonKey === key) {
+                    if (isCorrect) {
+                        btn.className = "w-full text-left p-3 rounded-xl border-emerald-500 bg-emerald-900/80 text-white transition-all text-xs flex items-center justify-between shadow";
+                        btn.querySelector('.indicator').classList.remove('hidden');
+                        btn.querySelector('.indicator').className = "text-emerald-400";
+                        btn.querySelector('.indicator').innerHTML = `<i class="fa-solid fa-circle-check"></i> Leres!`;
+                        playChime(880, "sine", 0.4); // High success note
+                    } else {
+                        btn.className = "w-full text-left p-3 rounded-xl border-red-500/50 bg-red-950/40 text-red-100 transition-all text-xs flex items-center justify-between";
+                        btn.querySelector('.indicator').classList.remove('hidden');
+                        btn.querySelector('.indicator').className = "text-red-400";
+                        btn.querySelector('.indicator').innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Salah!`;
+                        playChime(220, "sawtooth", 0.4); // low err note
+                    }
+                }
+
+                // Also reveal the real correct option in green border
+                if (currentButtonKey === current.correct && !isCorrect) {
+                    btn.classList.add('border-emerald-500/60', 'bg-emerald-900/30');
+                }
+            });
+
+            selectedAnswers[currentQuestionIndex] = isCorrect;
+
+            // Update live cumulative score display
+            const currentScore = selectedAnswers.filter(Boolean).length;
+            document.getElementById('quiz-score-display').innerText = currentScore * 10;
+
+            // Enable "Next" button
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextBtn.classList.add('bg-yellow-500', 'text-emerald-950', 'hover:bg-yellow-400');
+        }
+
+        function nextQuestion() {
+            playChime(587.33, "sine", 0.1);
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                // End of quiz
+                finishQuiz();
+            }
+        }
+
+        function resetQuiz() {
+            playChime(440, "triangle", 0.3);
+            currentQuestionIndex = 0;
+            selectedAnswers = [];
+            document.getElementById('quiz-score-display').innerText = "0";
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-actions').classList.remove('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            loadQuestion();
+            showToast("Evaluasi diulang deui!", "fa-rotate-left");
+        }
+
+        function finishQuiz() {
+            playChime(783.99, "sine", 0.6); // G5 note victory
+            
+            // Hide standard question items
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-actions').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            
+            // Calculate final score
+            const correctCount = selectedAnswers.filter(Boolean).length;
+            const finalScore = correctCount * 10;
+            
+            document.getElementById('final-score').innerText = `${finalScore} / 100`;
+            
+            // Update performance review text
+            let msg = "";
+            if (finalScore === 100) {
+                msg = "Pinter Pisan! Pamahaman anjeun sampurna ngeunaan Imah Adat Sunda.";
+            } else if (finalScore >= 70) {
+                msg = "Sae Pisan! Anjeun parantos ngawasa sabagian ageung materi.";
+            } else {
+                msg = "Mangga diajar deui kalawan taliti, baca materi sarta tinggal simulator 3D.";
+            }
+            document.getElementById('final-message').innerText = msg;
+            
+            // Show result screen
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            showToast("Hasil evaluasi parantos kaluar!", "fa-trophy");
+        }
+
+
+        // Viewport Actions
+        function reloadIframe() {
+            playChime(587.33, "triangle", 0.1);
+            const container = document.getElementById('iframe-wrapper');
+            container.innerHTML = `
+                <iframe 
+                    id="assemblr-iframe"
+                    src="https://viewer.assemblrworld.com/Embed/-38ahkFASJs6QnRmQnai" 
+                    allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                    allowFullScreen
+                    class="w-full h-full border-0 rounded-xl bg-emerald-950/50">
+                </iframe>
+            `;
+            showToast("Nyicikeun deui simulator 3D...", "fa-arrows-rotate");
+        }
+
+        function toggleOverlay() {
+            playChime(523.25, "sine", 0.15);
+            const overlay = document.getElementById('navigation-overlay');
+            if (overlay.classList.contains('opacity-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100');
+            }
+        }
+
+
+        // Global Dynamic Toast Notification function
+        function showToast(message, iconName = 'fa-bell') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            document.getElementById('toast-icon').innerHTML = `<i class="fa-solid ${iconName}"></i>`;
+            
+            toast.className = "absolute bottom-5 left-5 bg-emerald-900 border border-yellow-500/40 text-yellow-300 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transform translate-y-0 opacity-100 transition-all duration-300 shadow-xl z-50";
+            
+            setTimeout(() => {
+                toast.className = "absolute bottom-5 left-5 bg-emerald-900 border border-yellow-500/40 text-yellow-300 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 shadow-xl z-50";
+            }, 3000);
+        }
+
+        // On window fully loaded
+        window.onload = function() {
+            // Trigger beautiful ambient chime & initial setup
+            setTimeout(() => {
+                playChime(523.25, "sine", 0.5);
+                setTimeout(() => playChime(659.25, "sine", 0.4), 150);
+                setTimeout(() => playChime(783.99, "sine", 0.3), 300);
+            }, 500);
+
+            // Open with a soft welcome toast
+            showToast("Wilujeng sumping dina Media Pembelajaran Sunda!", "fa-graduation-cap");
+        };
+    </script>
+</body>
+</html>
